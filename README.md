@@ -1,78 +1,50 @@
-# txt-search
+# txt_search
 
-A simple console utility to search for a word in `.txt` files inside a chosen folder.
+Простая консольная утилита на Python для поиска слов в текстовых файлах `.txt`.
 
-## Features
+## Возможности
 
-- Search for a whole word (not a substring) in `.txt` files
-- Optional recursive search through subfolders
-- Optional case-sensitive search (case-insensitive by default)
-- Handles UTF-8 and Windows-1251 encoded files
-- Skips unreadable files instead of crashing
-- Results are printed in the familiar `path:line: text` format
+- Поиск целого слова в текстовых файлах.
+- Рекурсивный поиск во вложенных папках.
+- Поиск с учетом и без учета регистра.
+- Поддержка кодировок UTF-8 и Windows-1251.
+- Вывод найденных совпадений с указанием файла и номера строки.
 
-## Requirements
+## Требования
 
-- Python 3.15 or newer
+- Python 3.15+
+- uv
 
-## Installation
-
-Clone the repository and install dependencies:
+## Установка
 
 ```bash
-git clone <repository-url>
-cd txt-search
+git clone https://github.com/dkalabukhov/txt_search.git
+cd txt_search
 uv sync
 ```
 
-## Usage
+## Запуск
 
-Run the utility from the project root:
+```bash
+make run
+```
+
+Или напрямую:
 
 ```bash
 uv run python -m txt_search.main
 ```
 
-The program will interactively ask for:
+Следуйте инструкциям программы: укажите папку для поиска, искомое слово и параметры поиска.
 
-1. Folder — path to the folder to search in (supports ~ for the home directory and quoted paths)
-
-2. Word — the word to search for
-
-3. Recursive — whether to search inside subfolders (default: yes)
-
-4. Case-sensitive — whether to match case exactly (default: no)
-
-## Example
-Введите путь к папке: ~/Desktop/test
-Поисковое слово: report
-Искать во вложенных папках? (Y/n): y
-Учитывать регистр при поиске? (y/N): n
-
-Проверяю 12 файл(ов)...
-
-Найдено совпадений: 3
-
-C:\Users\user\Desktop\test\2024\january.txt:14: monthly report is ready
-C:\Users\user\Desktop\test\2024\february.txt:7: Report approved
-C:\Users\user\Desktop\test\archive\old.txt:42: the report was lost
-
-If nothing matches, the program prints Ничего не найдено. If the folder contains
-no .txt files at all, it prints В папке нет .txt файлов. — so you can tell the
-difference between "no files to search" and "word not found".
-
-## Testing
-
-Run the following command from the project root:
+## Тестирование
 
 ```bash
-uv run pytest -v
+make test
 ```
 
-## Building an .exe
-
-Run the following command from the project root:
+## Сборка EXE
 
 ```bash
-uv run pyinstaller --onefile --paths=./src --copy-metadata readchar src/txt_search/main.py
+make build
 ```
